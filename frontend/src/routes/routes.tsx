@@ -7,9 +7,9 @@ import OrganizationGroup from '../modules/Organization/pages/OrganizationGroup'
 import OrganizationUnit from '../modules/Organization/pages/OrganizationUnit';
 import AccountGroup from '../modules/Finance/pages/AccountGroup';
 import AccountClass from '../modules/Finance/AccountClass';
-import Ledger from '../modules/Finance/Ledger';
-import SubLedger from '../modules/Finance/SubLedger';
-import Currency from '../modules/Finance/Currency';
+import Ledger from '../modules/Finance/pages/Ledger';
+import SubLedger from '../modules/Finance/pages/SubLedger';
+import Currency from '../modules/Finance/pages/Currency';
 import Finance from '../modules/Finance/Finance'
 import AccountingYearPage from "@/modules/Organization/pages/AccountingYearPage"
 import FinanceMonths from "@/modules/Organization/pages/FinanceMonths"
@@ -17,6 +17,15 @@ import InventoryMonths from "@/modules/Organization/pages/InventoryMonths"
 import RecalculateCOGS from "@/modules/Organization/components/InventoryMonths/RecalculateCOGS"
 import GSTINManagement from "@/modules/Organization/pages/GSTINManagement"
 import GSTStateDetails from "@/modules/Organization/pages/GSTStateDetails"
+import Securities from "@/modules/Securities/Securities"
+import Roles from "@/modules/Securities/pages/Roles"
+import RoleWizard from "@/modules/Securities/pages/RoleWizard"
+import Users from "@/modules/Securities/pages/Users"
+import UserLogs from "@/modules/Securities/pages/UserLogs"
+import Utilities from "@/modules/Utilities/Utilities"
+import DataImport from "@/modules/Utilities/pages/DataImport"
+import EInvoice from "@/modules/Utilities/pages/EInvoice"
+import EWayBill from "@/modules/Utilities/pages/EWayBill"
 
 export default function AppRoutes() {
 const { isLoggedIn } = useAuth() 
@@ -60,6 +69,20 @@ const { isLoggedIn } = useAuth()
         <Route path="ledger" element={<Ledger />} />
         <Route path="sub-ledger" element={<SubLedger />} />
         <Route path="currency" element={<Currency />} />
+      </Route>
+
+      <Route path="/securities" element={<Securities />}>
+        <Route index element={<Navigate to="roles" replace />} />
+        <Route path="roles" element={<Roles />} />
+        <Route path="role-wizard" element={<RoleWizard />} />
+        <Route path="users" element={<Users />} />
+        <Route path="user-logs" element={<UserLogs />} />
+      </Route>
+
+      <Route path="/utilities" element={<Utilities />}>
+        <Route path="data-import" element={<DataImport />} />
+        <Route path="e-invoice" element={<EInvoice />} />
+        <Route path="e-way-bill" element={<EWayBill />} />
       </Route>
     </Route>
 

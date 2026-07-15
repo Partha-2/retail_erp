@@ -229,50 +229,23 @@ const columns: ColumnsType<AccountClass> = [
 ];
 function AccountClass() {
   return (
-    <>
-    
-    <span className='text-[13px] text-[#6B7280] font-normal'>Organize ledgers into structured finance categories</span>
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 cardSection">
-     
-        <div className='xl:col-span-3'>
-       <Card 
-       count={9}
-       description='Total Classes'
-       countColor='#0B4D8C'
-       />
-       </div>
-       <div className='xl:col-span-3'>
-       <Card 
-       count={8}
-       description='Active Classes'
-       countColor='#22C55E'
-       />
-       
-        </div>
-        <div className='xl:col-span-3'>
-        <Card 
-       count={120}
-       description='Linked Ledgers'
-       countColor='#21B6A8'
-       />
-       
-        </div>
-        <div className='xl:col-span-3'>
-       <Card 
-       count={9}
-       description='Recently Updated'
-       countColor='#F59E0B'
-       />
-         </div>
-         </div>
+    <div className="page-shell space-y-4 sm:space-y-5">
+      <div>
+        <h1 className="page-title">Account Class</h1>
+        <p className="page-subtitle">Organize ledgers into structured finance categories</p>
+      </div>
 
-        
-    
-     <div className="grid grid-cols-1 tableSection">
-        <ReusableTable<AccountClass> columns={columns} data={data}/>
-     </div>
-    
-    </>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
+        <Card count={9} description="Total Classes" countColor="#0B4D8C" />
+        <Card count={8} description="Active Classes" countColor="#22C55E" />
+        <Card count={120} description="Linked Ledgers" countColor="#21B6A8" />
+        <Card count={9} description="Recently Updated" countColor="#F59E0B" />
+      </div>
+
+      <div className="overflow-x-auto">
+        <ReusableTable<AccountClass> columns={columns} data={data} />
+      </div>
+    </div>
   )
 }
 
